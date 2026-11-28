@@ -12,7 +12,7 @@ export async function enviarEmail({
   mensagem: string;
 }) {
   return await resend.emails.send({
-    from: "Mindra  <onboarding@resend.dev>",
+    from: "Mindra  <nao-responda@mindraapp.com.br>",
     to: para,
     subject: assunto,
     html: mensagem,

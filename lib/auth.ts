@@ -26,13 +26,13 @@ export const auth = betterAuth({
         para: user.email,
         assunto: "Redefina sua senha - Mindra",
         mensagem: `
-<div style="margin:0;padding:40px 16px;background-color:#F5F0ED;font-family:Arial,Helvetica,sans-serif;color:#202B4A;">
-  <div style="max-width:520px;margin:0 auto;padding:40px 32px;background-color:#FFFFFF;border:1px solid #E8E5F0;border-radius:20px;text-align:center;">
-    <p style="margin:0 0 12px;color:#7775A8;font-size:13px;font-weight:bold;letter-spacing:3px;">MINDRA</p>
+      <div style="margin:0;padding:40px 16px;background-color:#F5F0ED;font-family:Arial,Helvetica,sans-serif;color:#202B4A;">
+      <div style="max-width:520px;margin:0 auto;padding:40px 32px;background-color:#FFFFFF;border:1px solid #E8E5F0;border-radius:20px;text-align:center;">
+      <p style="margin:0 0 12px;color:#7775A8;font-size:13px;font-weight:bold;letter-spacing:3px;">MINDRA</p>
 
-    <h1 style="margin:0 0 20px;color:#202B4A;font-family:Georgia,serif;font-size:34px;font-weight:normal;">
+      <h1 style="margin:0 0 20px;color:#202B4A;font-family:Georgia,serif;font-size:34px;font-weight:normal;">
       Uma nova senha, um novo começo.
-    </h1>
+      </h1>
 
     <p style="margin:0 0 16px;color:#555B70;font-size:15px;line-height:1.8;">
       Olá, ${user.name}!
