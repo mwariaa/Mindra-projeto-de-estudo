@@ -85,15 +85,6 @@ npm install groq-sdk pdf-parse resend
 
 A integração com Cloudflare AI e Vectorize é feita pelas APIs da Cloudflare, sem pacote dedicado.
 
-## Variáveis de ambiente
-
-Crie um arquivo `.env` na raiz do projeto. Nunca envie esse arquivo ao repositório.
-
-```env
-DATABASE_URL=
-# Adicione aqui as chaves de Groq, Cloudflare, Resend e Better Auth
-# usadas pelo projeto.
-```
 
 ## Banco de dados
 
