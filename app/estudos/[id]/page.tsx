@@ -4,6 +4,7 @@ import { redirect, notFound } from "next/navigation";
 import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import CreateDeckModal from "@/components/CreateDeckModal";
+import EntityActions from "@/components/EntityActions";
 
 export const instant = false;
 
@@ -102,12 +103,21 @@ export default async function MetaPage({
           ) : (
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {meta.decks.map((deck) => (
-                <article
+                <article 
                   key={deck.id}
                   className="rounded-3xl border border-[#C6C4E0]/40 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#202B4A]/5"
                 >
+                  <div className="flex w-full items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F0EFF8] text-xl text-[#7775A8]">
                     ▤
+                  </div>
+                  
+                  <EntityActions
+                    id={deck.id}
+                    nome={deck.name}
+                    tipo="materia"
+                    endpoint={`/api/decks/${deck.id}`}
+                  />        
                   </div>
 
                   <h3 className="mt-5 text-xl font-semibold text-[#202B4A]">

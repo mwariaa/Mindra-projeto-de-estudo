@@ -151,6 +151,75 @@ export async function GET(
   }
 }
 
+// EDITAR CONTEÚDO
+export async function PATCH(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const sessao = await auth.api.getSession({
+      headers: request.headers,
+    });
+
+    if (!sessao) {
+      return Response.json(
+        { erro: "Usuário não autenticado." },
+        { status: 401 }
+      );
+    }
+
+    const { id: topicId } = await params;
+    const dados = await request.json();
+
+    const name =
+      typeof dados.name === "string" ? dados.name.trim() : "";
+
+    if (!name || name.length > 100) {
+      return Response.json(
+        { erro: "Informe um nome válido." },
+        { status: 400 }
+      );
+    }
+
+    const topic = await prisma.topic.findFirst({
+      where: {
+        id: topicId,
+        deck: {
+          userId: sessao.user.id,
+        },
+      },
+    });
+
+    if (!topic) {
+      return Response.json(
+        { erro: "Conteúdo não encontrado." },
+        { status: 404 }
+      );
+    }
+
+    const atualizado = await prisma.topic.update({
+      where: {
+        id: topic.id,
+      },
+      data: {
+        name,
+      },
+    });
+
+    return Response.json({
+      mensagem: "Conteúdo atualizado com sucesso!",
+      topic: atualizado,
+    });
+  } catch (erro) {
+    console.error("Erro ao editar conteúdo:", erro);
+
+    return Response.json(
+      { erro: "Não foi possível editar o conteúdo." },
+      { status: 500 }
+    );
+  }
+}
+
 // EXCLUIR CONTEÚDO
 export async function DELETE(
   request: Request,

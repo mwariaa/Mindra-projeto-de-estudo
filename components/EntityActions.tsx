@@ -1,14 +1,31 @@
 
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
 
 interface EntityActionsProps {
   id: string;
   nome: string;
   tipo: "meta" | "materia" | "conteudo";
   endpoint: string;
+}
+
+async function lerResposta(resposta: Response): Promise<{ erro?: string }> {
+  const texto = await resposta.text();
+
+  if (!texto.trim()) {
+    return {};
+  }
+
+  try {
+    return JSON.parse(texto);
+  } catch {
+    return {
+      erro: "O servidor retornou uma resposta inválida. Verifique a rota da API.",
+    };
+  }
 }
 
 export default function EntityActions({
@@ -18,6 +35,11 @@ export default function EntityActions({
   endpoint,
 }: EntityActionsProps) {
   const router = useRouter();
+  const [montado, setMontado] = useState(false);
+
+  useEffect(() => {
+    setMontado(true);
+  }, []);
 
   const [menuAberto, setMenuAberto] = useState(false);
   const [modal, setModal] = useState<"editar" | "excluir" | null>(null);
@@ -45,6 +67,8 @@ export default function EntityActions({
     setCarregando(true);
 
     try {
+
+      
       const resposta = await fetch(endpoint, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -147,9 +171,9 @@ export default function EntityActions({
         )}
       </div>
 
-      {modal && (
+      {modal && montado && createPortal(
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#202B4A]/35 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#202B4A]/45 p-4 backdrop-blur-md"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !carregando) {
               setModal(null);
@@ -257,7 +281,7 @@ export default function EntityActions({
             )}
           </div>
         </div>
-      )}
+      ,document.body)}
     </>
   );
 }

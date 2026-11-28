@@ -70,6 +70,8 @@ export async function GET(
 }
 
 // PATCH — Editar nome da matéria
+
+// PATCH — Editar nome da matéria
 export async function PATCH(
   request: Request,
   { params }: Contexto
@@ -87,7 +89,17 @@ export async function PATCH(
     }
 
     const { id } = await params;
-    const body = await request.json();
+
+    let body;
+
+    try {
+      body = await request.json();
+    } catch {
+      return Response.json(
+        { erro: "O corpo da requisição está vazio ou possui JSON inválido." },
+        { status: 400 }
+      );
+    }
 
     const name =
       typeof body?.name === "string" ? body.name.trim() : "";
@@ -114,7 +126,7 @@ export async function PATCH(
     }
 
     const atualizada = await prisma.deck.update({
-      where: { id },
+      where: { id: materia.id },
       data: { name },
     });
 
@@ -134,6 +146,7 @@ export async function PATCH(
     );
   }
 }
+
 
 // DELETE — Excluir matéria, conteúdos, flashcards e avaliações
 export async function DELETE(
