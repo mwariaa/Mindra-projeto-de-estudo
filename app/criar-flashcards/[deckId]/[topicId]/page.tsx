@@ -13,7 +13,7 @@ export const instant = false;
 
 interface TopicPageProps {
   params: Promise<{
-    decksId: string;
+    deckId: string;
     topicId: string;
   }>;
 }
@@ -27,12 +27,12 @@ export default async function TopicIndependentePage({
     redirect("/login");
   }
 
-  const { decksId, topicId } = await params;
+  const { deckId, topicId } = await params;
 
   const topic = await prisma.topic.findFirst({
     where: {
       id: topicId,
-      decksId,
+      deckId,
       deck: {
         userId: session.user.id,
         studyGoalId: null,
@@ -69,7 +69,7 @@ export default async function TopicIndependentePage({
         </div>
 
         <Link
-          href={`/criar-flashcards/${decksId}`}
+          href={`/criar-flashcards/${deckId}`}
           className="inline-flex items-center gap-2 rounded-xl border border-[#C6C4E0]/60 bg-white px-5 py-2.5 text-sm font-semibold text-[#202B4A] shadow-sm transition hover:-translate-y-0.5 hover:border-[#7775A8] hover:text-[#7775A8]"
         >
           <span>←</span> Voltar para matéria
