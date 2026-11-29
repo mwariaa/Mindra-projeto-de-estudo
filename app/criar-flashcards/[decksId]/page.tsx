@@ -12,7 +12,7 @@ export const instant = false;
 
 interface PageProps {
   params: Promise<{
-    deckId: string;
+    decksId: string;
   }>;
 }
 
@@ -25,11 +25,11 @@ export default async function MateriaIndependentePage({
     redirect("/login");
   }
 
-  const { deckId } = await params;
+  const { decksId } = await params;
 
   const deck = await prisma.deck.findFirst({
     where: {
-      id: deckId,
+      id: decksId,
       userId: session.user.id,
       studyGoalId: null,
     },
