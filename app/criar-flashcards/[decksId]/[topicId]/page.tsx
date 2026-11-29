@@ -13,7 +13,7 @@ export const instant = false;
 
 interface TopicPageProps {
   params: Promise<{
-    deckId: string;
+    decksId: string;
     topicId: string;
   }>;
 }
