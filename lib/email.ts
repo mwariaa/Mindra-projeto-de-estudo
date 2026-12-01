@@ -18,3 +18,12 @@ export async function enviarEmail({
     html: mensagem,
   });
 }
+  if (error) {
+    console.error("[EMAIL] Erro no Resend:", error);
+    throw new Error(`Falha ao enviar e-mail: ${error.message}`);
+  }
+
+  console.log("[EMAIL] Envio realizado:", data?.id);
+
+  return data;
+}
