@@ -123,7 +123,7 @@ export async function POST(request: Request) {
         `,
       },
     ],
-    model: "openai/gpt-oss-120b",
+    model: "qwen/qwen3.8-27b",
   });
 
   // Obtém a resposta da IA
