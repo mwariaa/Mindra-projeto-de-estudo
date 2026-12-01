@@ -22,10 +22,21 @@ export const auth = betterAuth({
     requireEmailVerification: true,
 
     sendResetPassword: async ({ user, url }) => {
-      await enviarEmail({
-        para: user.email,
-        assunto: "Redefina sua senha - Mindra",
-        mensagem: `
+      console.log("[AUTH] Entrou em sendVerificationEmail:", user.email);
+
+      try {
+        const resultado = await enviarEmail({
+          para: user.email,
+          assunto: "Seu próximo passo começa aqui | Mindra",
+          mensagem: `SEU HTML ATUAL DO EMAIL AQUI`,
+      });
+
+        console.log("[AUTH] Resultado do envio:", resultado);
+      } catch (error) {
+        console.error("[AUTH] Falha ao enviar confirmação:", error);
+        throw error;
+      }
+   },
       <div style="margin:0;padding:40px 16px;background-color:#F5F0ED;font-family:Arial,Helvetica,sans-serif;color:#202B4A;">
       <div style="max-width:520px;margin:0 auto;padding:40px 32px;background-color:#FFFFFF;border:1px solid #E8E5F0;border-radius:20px;text-align:center;">
       <p style="margin:0 0 12px;color:#7775A8;font-size:13px;font-weight:bold;letter-spacing:3px;">MINDRA</p>
